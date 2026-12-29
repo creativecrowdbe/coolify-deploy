@@ -42,8 +42,12 @@ Woodpecker: Admin settings > Secrets > `coolify_bearer`, "only available for the
 
 ```bash
 python3 -m unittest discover tests        # needs curl and jq
-
-docker build -t creativecrowd/woodpecker-coolify-deploy:2 -t creativecrowd/woodpecker-coolify-deploy:latest .
-docker push creativecrowd/woodpecker-coolify-deploy:2
-docker push creativecrowd/woodpecker-coolify-deploy:latest
 ```
+
+`.woodpecker/build.yml` runs the tests on every pull request. On `main` it also publishes the image with the tags `2`,
+`latest` and the short commit SHA. Every project uses the new version from its next deploy.
+
+**Going back:** set the plugin's tag to an older short SHA in the pipeline that has the problem, or revert the commit here.
+
+Woodpecker secrets of this repository, for the events push and manual and only for the plugin `plugins/kaniko`:
+`dockerhub_username` and `dockerhub_token` (a Docker Hub access token with read and write).

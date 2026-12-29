@@ -1,0 +1,47 @@
+# Tests the plugin, and on main publishes it to Docker Hub as creativecrowd/woodpecker-coolify-deploy.
+#
+# Tags: 2 (what pipelines use), latest, and the short commit SHA to go back to an older build. Raise the 2 for a change
+# that breaks existing pipelines.
+#
+# Secrets (this repository, events push and manual, only for the plugin plugins/kaniko): dockerhub_username and
+# dockerhub_token, a Docker Hub access token with read and write.
+when:
+  - event: pull_request
+  - event: push
+    branch: main
+    path:
+      include: [deploy.sh, Dockerfile, 'tests/**', .woodpecker/build.yml]
+  - event: manual
+    branch: main
+
+steps:
+  lint:
+    image: koalaman/shellcheck-alpine:v0.12.0
+    depends_on: []
+    commands:
+      - shellcheck deploy.sh
+
+  test:
+    image: alpine:3.22 # same as the Dockerfile
+    depends_on: []
+    commands:
+      - apk add -q --no-cache curl jq python3
+      - python3 -m unittest discover tests
+
+  # kaniko builds without a Docker daemon, so the step needs no privileged mode.
+  publish:
+    image: plugins/kaniko:1.13.19
+    depends_on: [lint, test]
+    when:
+      - event: [push, manual]
+        branch: main
+    settings:
+      repo: creativecrowd/woodpecker-coolify-deploy
+      tags:
+        - "2"
+        - latest
+        - "${CI_COMMIT_SHA:0:7}"
+      username:
+        from_secret: dockerhub_username
+      password:
+        from_secret: dockerhub_token
