@@ -1,6 +1,6 @@
 # Tests the plugin, and on main publishes it to Docker Hub as creativecrowd/woodpecker-coolify-deploy.
 #
-# Tags: 2 (what pipelines use), latest, and the short commit SHA to go back to an older build. Raise the 2 for a change
+# Tags: 3 (what pipelines use), latest, and the short commit SHA to go back to an older build. Raise the 3 for a change
 # that breaks existing pipelines.
 #
 # Secrets (this repository, events push and manual, only for the plugin plugins/kaniko): dockerhub_username and
@@ -38,7 +38,7 @@ steps:
     settings:
       repo: creativecrowd/woodpecker-coolify-deploy
       tags:
-        - "2"
+        - "3"
         - latest
         - "${CI_COMMIT_SHA:0:7}"
       username:

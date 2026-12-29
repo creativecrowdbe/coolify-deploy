@@ -5,7 +5,7 @@ running. Image: `creativecrowd/woodpecker-coolify-deploy`.
 
 ```yaml
   deploy:
-    image: creativecrowd/woodpecker-coolify-deploy:2
+    image: creativecrowd/woodpecker-coolify-deploy:3
     depends_on: [publish]
     settings:
       api_token:
@@ -67,7 +67,7 @@ Woodpecker: Admin settings > Secrets > `coolify_bearer`, "only available for the
 python3 -m unittest discover tests        # needs curl and jq
 ```
 
-`.woodpecker/build.yml` runs the tests on every pull request. On `main` it also publishes the image with the tags `2`,
+`.woodpecker/build.yml` runs the tests on every pull request. On `main` it also publishes the image with the tags `3`,
 `latest` and the short commit SHA. Every project uses the new version from its next deploy.
 
 **Going back:** set the plugin's tag to an older short SHA in the pipeline that has the problem, or revert the commit here.
